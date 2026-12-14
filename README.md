@@ -231,9 +231,11 @@ app.use('/validate-user', (req, res) => {
   if (!req.body.user || typeof req.body.user !== 'object')
     return res.status(400).send({ message: "Invalid user provided" });
 
-  res.send({ valid: checkUser(req.body.user) })
+  res.send({ valid: checkUser(req.body.user, 'SECRET_TOKEN') })
 });
 ```
+
+Подписаны все поля пользователя, включая `false` и пустые значения, поэтому объект нужно передавать в `checkUser` целиком и без изменений: если убрать или добавить поле, проверка не пройдёт.
 
 ## Набор типов
 
