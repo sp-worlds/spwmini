@@ -37,6 +37,7 @@ export interface User {
   timestamp: number;
   roles: string[];
   isAdmin: boolean;
+  isNotificationsEnabled: boolean;
 }
 
 export interface UserData extends User {
