@@ -41,10 +41,11 @@ export const validate =
   };
 
 export const checkUser = ({ hash, ...user }: UserData, token: string) => {
-  // SPWorlds signs every field, including falsy ones (`isAdmin=false`, `roles=`),
-  // so none of them may be skipped here
+  // SPWorlds signs every field except `hash`, including falsy ones
+  // (`isAdmin=false`, `roles=`), so none of them may be skipped here
   const checkString = Object.keys(user)
     .sort()
+    .filter(key => key !== 'hash')
     .map(key => `${key}=${user[key as keyof User]}`)
     .join('\n');
 

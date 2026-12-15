@@ -64,6 +64,16 @@ test('rejects a removed or an added field', () => {
   assert.equal(checkUser({ ...received(player), extra: '' }, TOKEN), false);
 });
 
+test('does not include hash in the signed string', () => {
+  // signed without `hash`, as the backend does
+  const hash = sign(player);
+  assert.equal(checkUser({ ...player, hash }, TOKEN), true);
+
+  // a signature that also covers the `hash` field must not match
+  const coveringHash = sign({ ...player, hash });
+  assert.equal(checkUser({ ...player, hash: coveringHash }, TOKEN), false);
+});
+
 test('rejects another token and a broken hash', () => {
   assert.equal(checkUser(received(player), 'another-token'), false);
   assert.equal(checkUser({ ...received(player), hash: '' }, TOKEN), false);
